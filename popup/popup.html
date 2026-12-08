@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BnbRadar</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ═══════════ LOADING OVERLAY ═══════════ -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-ring">
+      <img src="../icons/icon48.png" alt="" class="loading-logo">
+    </div>
+    <p class="loading-text">Fetching data…</p>
+    <p class="loading-sub">This usually takes 5–10 seconds</p>
+  </div>
+
+  <!-- ═══════════ DASHBOARD VIEW ═══════════ -->
+  <div id="dashboard-view">
+    <header class="header">
+      <div class="header-brand">
+        <img src="../icons/icon48.png" alt="" class="header-logo">
+        <h1 class="header-title">BnbRadar</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-check-all" class="btn btn-icon" title="Refresh all" aria-label="Check all listings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button id="btn-select" class="btn btn-ghost btn-sm" aria-label="Select listings">Select</button>
+        <button id="btn-settings" class="btn btn-icon" title="Settings" aria-label="Open settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+        <button id="btn-add" class="btn btn-primary btn-sm" aria-label="Add new listing">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add
+        </button>
+      </div>
+    </header>
+
+    <!-- Folder Tabs -->
+    <div class="tab-bar" id="tab-bar">
+      <button class="tab-item active" data-folder="all">All <span class="tab-count" id="tab-count-all">0</span></button>
+      <button class="tab-add-folder" id="btn-add-folder" title="New folder">+</button>
+    </div>
+
+    <!-- Sort & Filter Bar -->
+    <div id="filter-bar" class="filter-bar hidden">
+      <button id="btn-sort" class="filter-pill" aria-label="Sort listings">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+        <span id="sort-pill-label">Sort</span>
+      </button>
+      <button id="btn-filter" class="filter-pill" aria-label="Filter listings">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span id="filter-pill-label">Filter</span>
+      </button>
+      <button id="btn-clear-filters" class="filter-pill filter-pill--clear hidden" aria-label="Clear all filters">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Clear
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div id="search-bar" class="search-bar hidden">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" class="search-input" placeholder="Search listings…" autocomplete="off" spellcheck="false">
+        <button id="btn-search-clear" class="search-clear hidden" aria-label="Clear search">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-state-graphic">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 20L24 6l20 14" />
+          <rect x="8" y="20" width="32" height="22" rx="2" />
+          <rect x="18" y="28" width="12" height="14" rx="1" />
+          <circle cx="38" cy="10" r="6" fill="currentColor" opacity="0.15" />
+          <path d="M36 10h4M38 8v4" stroke-width="1.5" />
+        </svg>
+      </div>
+      <h2>Start tracking listings</h2>
+      <p>Paste an Airbnb URL to monitor availability and price changes.</p>
+      <button id="btn-add-empty" class="btn btn-primary">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Track Your First Listing
+      </button>
+    </div>
+
+    <div id="listings-container" class="listings-container hidden"></div>
+    <div id="footer-bar" class="footer-bar hidden"><span id="footer-count"></span><span id="footer-next-check"></span></div>
+
+    <!-- Select Action Bar (appears in select mode) -->
+    <div id="select-action-bar" class="select-action-bar hidden">
+      <div class="select-action-info">
+        <span id="select-count-text">Select listings</span>
+        <button id="btn-select-all" class="btn btn-ghost btn-sm">Select All</button>
+      </div>
+      <div class="select-action-btns">
+        <button id="btn-bulk-move" class="btn btn-secondary btn-sm" disabled>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Move to Folder
+        </button>
+        <button id="btn-bulk-delete" class="btn btn-danger btn-sm" disabled>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Delete
+        </button>
+        <button id="btn-cancel-select" class="btn btn-ghost btn-sm">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ DETAIL VIEW ═══════════ -->
+  <div id="detail-view" class="detail-view hidden">
+    <header class="detail-header">
+      <button id="btn-back" class="detail-back" title="Back" aria-label="Go back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <span class="detail-header-title" id="detail-header-title"></span>
+      <button id="btn-open-airbnb" class="btn btn-ghost btn-sm" title="Open on Airbnb" aria-label="Open listing on Airbnb">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="detail-hero" id="detail-hero">
+      <div id="detail-hero-image-container"></div>
+      <div class="detail-hero-overlay"></div>
+      <div class="detail-hero-badges" id="detail-hero-badges"></div>
+    </div>
+
+    <div class="detail-body">
+      <h2 class="detail-title" id="detail-title"></h2>
+      <p class="detail-location" id="detail-location"></p>
+
+      <!-- Map -->
+      <div id="map-section" class="hidden"></div>
+
+      <!-- Check-in / Check-out Card -->
+      <div class="checkin-card" id="checkin-card"></div>
+      <button id="btn-edit-dates" class="btn-edit-dates-trigger">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit dates
+      </button>
+
+      <!-- Date Edit Form -->
+      <div id="date-edit-section" class="date-edit-section hidden">
+        <div class="date-edit-row">
+          <div class="form-group">
+            <label class="form-label">Check-in</label>
+            <input type="date" id="edit-checkin" class="settings-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Check-out</label>
+            <input type="date" id="edit-checkout" class="settings-input">
+          </div>
+        </div>
+        <button id="btn-save-dates" class="btn btn-primary" style="width:100%;margin-top:10px;">Save & Re-check</button>
+        <button id="btn-cancel-dates" class="btn btn-ghost" style="width:100%;margin-top:4px;">Cancel</button>
+      </div>
+
+      <!-- Recommendation -->
+      <div id="rec-section" class="hidden">
+        <div id="rec-banner" class="rec-banner"></div>
+      </div>
+
+      <!-- Availability Banner -->
+      <div id="avail-banner" class="avail-banner hidden">
+        <div class="avail-banner-content">
+          <span class="avail-dot" id="avail-dot"></span>
+          <span class="avail-text" id="avail-text"></span>
+        </div>
+        <a id="avail-book-link" class="btn btn-book hidden" target="_blank" rel="noopener">
+          Book Now →
+        </a>
+      </div>
+
+      <!-- Price -->
+      <div id="price-section" class="section hidden">
+        <h3 class="section-title">Price per Night</h3>
+        <div id="price-hero-card" class="price-hero-card"></div>
+      </div>
+
+      <!-- Price History Sparkline -->
+      <div id="sparkline-section" class="section hidden">
+        <h3 class="section-title">Price History</h3>
+        <div id="sparkline-wrap" class="sparkline-wrap"></div>
+      </div>
+
+      <!-- Price Alert -->
+      <div id="price-alert-section" class="section">
+        <h3 class="section-title">Price Alert</h3>
+        <div id="price-alert-content" class="price-alert-content"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="detail-actions">
+        <button id="btn-check-now" class="btn btn-secondary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          Check Now
+        </button>
+        <button id="btn-remove" class="btn btn-danger">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          </svg>
+          Remove
+        </button>
+      </div>
+      <div class="last-checked" id="detail-last-checked"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SETTINGS VIEW ═══════════ -->
+  <div id="settings-view" class="settings-view hidden">
+    <header class="detail-header">
+      <button id="btn-settings-back" class="detail-back" title="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <span class="detail-header-title">Settings</span>
+    </header>
+
+    <!-- Currency -->
+    <div class="settings-section">
+      <div class="settings-section-title">Currency</div>
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Display currency</div>
+          <div class="settings-row-sub">Prices will be shown in this currency</div>
+        </div>
+        <select id="settings-currency" class="settings-input" style="width:auto; margin-top:0; padding:6px 10px;">
+          <option value="SGD">SGD $</option>
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="AUD">AUD $</option>
+          <option value="CAD">CAD $</option>
+          <option value="JPY">JPY ¥</option>
+          <option value="KRW">KRW ₩</option>
+          <option value="THB">THB ฿</option>
+          <option value="MYR">MYR RM</option>
+          <option value="HKD">HKD $</option>
+          <option value="NZD">NZD $</option>
+          <option value="CNY">CNY ¥</option>
+          <option value="INR">INR ₹</option>
+          <option value="TWD">TWD NT$</option>
+          <option value="PHP">PHP ₱</option>
+          <option value="IDR">IDR Rp</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="settings-section">
+      <div class="settings-section-title">Notifications</div>
+
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Availability alerts</div>
+          <div class="settings-row-sub">When a listing becomes available</div>
+        </div>
+        <button class="toggle active" id="toggle-avail" data-key="notifyOnAvailability" role="switch" aria-checked="true" aria-label="Availability alerts"></button>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Price drop alerts</div>
+          <div class="settings-row-sub">When price falls below threshold</div>
+        </div>
+        <button class="toggle active" id="toggle-price" data-key="notifyOnPriceDrop" role="switch" aria-checked="true" aria-label="Price drop alerts"></button>
+      </div>
+
+      <div style="border-top:1px solid var(--border,#eee);margin:8px 0 4px;"></div>
+
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Also send via email</div>
+          <div class="settings-row-sub">Receive alerts in your inbox too</div>
+        </div>
+        <button class="toggle" id="toggle-email" data-key="emailEnabled" role="switch" aria-checked="false" aria-label="Also send via email"></button>
+      </div>
+
+      <div id="email-fields" class="hidden" style="margin-top: 4px;">
+        <div class="form-group">
+          <label class="form-label">Send alerts to</label>
+          <input type="email" id="settings-email" class="settings-input" placeholder="your-personal@email.com">
+        </div>
+        <button id="btn-test-email" class="btn btn-outline btn-full" style="margin-top:8px;">
+          Send test email
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Also send via Telegram</div>
+          <div class="settings-row-sub">Receive alerts on your phone</div>
+        </div>
+        <button class="toggle" id="toggle-telegram" data-key="telegramEnabled" role="switch" aria-checked="false" aria-label="Also send via Telegram"></button>
+      </div>
+
+      <div id="telegram-fields" class="hidden" style="margin-top: 4px;">
+        <button id="btn-connect-telegram" class="btn btn-outline btn-full">
+          Connect Telegram
+        </button>
+        <button id="btn-test-telegram" class="btn btn-outline btn-full" style="margin-top:8px;">
+          Send test message
+        </button>
+      </div>
+    </div>
+
+    <!-- Check Interval -->
+    <div class="settings-section">
+      <div class="settings-section-title">Check Interval</div>
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <div class="settings-row-label">Check every</div>
+        </div>
+        <select id="settings-interval" class="settings-input" style="width:auto; margin-top:0; padding:6px 10px;">
+          <option value="30">30 min</option>
+          <option value="60" selected>1 hour</option>
+          <option value="120">2 hours</option>
+          <option value="360">6 hours</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-save-row">
+      <button id="btn-save-settings" class="btn btn-primary" style="width:100%;">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ ADD LISTING MODAL ═══════════ -->
+  <div id="add-modal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="add-modal-title">Track a Listing</h2>
+      <p class="modal-subtitle">We'll monitor availability and price changes for you.</p>
+      <form id="add-form">
+        <div class="form-group">
+          <label class="form-label" for="input-url">Airbnb URL</label>
+          <input type="url" id="input-url" class="form-input" placeholder="https://www.airbnb.com/rooms/12345678"
+            required>
+          <span class="form-error hidden" id="url-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-title">Name (optional)</label>
+          <input type="text" id="input-title" class="form-input" placeholder="e.g. Cozy cabin in Big Sur">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="input-checkin">Check-in</label>
+            <input type="date" id="input-checkin" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="input-checkout">Check-out</label>
+            <input type="date" id="input-checkout" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Folder</label>
+          <div class="folder-select-wrap" id="folder-select-wrap">
+            <button type="button" class="folder-chip folder-chip-add" id="btn-new-folder-inline">+ New folder</button>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="btn-submit" class="btn btn-primary">Start Tracking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════ ADD FOLDER MODAL ═══════════ -->
+  <div id="folder-modal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="folder-modal-title">New Folder</h2>
+      <form id="folder-form">
+        <div class="form-group">
+          <label class="form-label" for="input-folder-name">Folder Name</label>
+          <input type="text" id="input-folder-name" class="form-input" placeholder="e.g. Seoul, Tokyo, Bali…" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon</label>
+          <div class="folder-select-wrap" id="folder-emoji-picker">
+            <button type="button" class="folder-chip active" data-emoji="📍">📍</button>
+            <button type="button" class="folder-chip" data-emoji="🏖️">🏖️</button>
+            <button type="button" class="folder-chip" data-emoji="🏔️">🏔️</button>
+            <button type="button" class="folder-chip" data-emoji="🌆">🌆</button>
+            <button type="button" class="folder-chip" data-emoji="🏡">🏡</button>
+            <button type="button" class="folder-chip" data-emoji="✈️">✈️</button>
+            <button type="button" class="folder-chip" data-emoji="🎿">🎿</button>
+            <button type="button" class="folder-chip" data-emoji="🌴">🌴</button>
+          </div>
+        </div>
+        <div class="form-submit-row">
+          <button type="button" id="btn-folder-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════ ASSIGN FOLDER MODAL ═══════════ -->
+  <div id="assign-folder-modal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assign-folder-modal-title">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="assign-folder-modal-title">Move to Folder</h2>
+      <p class="modal-subtitle">Choose a folder for the selected listings.</p>
+      <div id="assign-folder-list" class="folder-select-wrap" style="margin-top:4px;"></div>
+      <div class="form-submit-row" style="margin-top:16px;">
+        <button id="btn-assign-folder-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-assign-folder-confirm" class="btn btn-primary" disabled>Move</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SORT MODAL ═══════════ -->
+  <div id="sort-modal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sort-modal-title">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="sort-modal-title">Sort by</h2>
+      <div id="sort-options" class="sort-options"></div>
+      <button id="btn-sort-close" class="btn btn-primary" style="width:100%;margin-top:16px;">Done</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ FILTER MODAL ═══════════ -->
+  <div id="filter-modal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="filter-modal-title">
+      <div class="modal-handle"></div>
+      <h2 class="modal-title" id="filter-modal-title">Filter</h2>
+
+      <div class="filter-section">
+        <div class="filter-section-label">Minimum rating</div>
+        <div class="filter-chips" id="filter-rating-chips">
+          <button class="filter-chip active" data-rating="">Any</button>
+          <button class="filter-chip" data-rating="4.0">★ 4.0+</button>
+          <button class="filter-chip" data-rating="4.5">★ 4.5+</button>
+          <button class="filter-chip" data-rating="4.8">★ 4.8+</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-label">Number of nights</div>
+        <div class="filter-chips" id="filter-nights-chips">
+          <button class="filter-chip active" data-nights="">Any</button>
+          <button class="filter-chip" data-nights="1-3">1–3 nights</button>
+          <button class="filter-chip" data-nights="4-7">4–7 nights</button>
+          <button class="filter-chip" data-nights="8+">8+ nights</button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-label">Location</div>
+        <div class="filter-chips" id="filter-location-chips"></div>
+      </div>
+
+      <div class="form-submit-row" style="margin-top:4px;">
+        <button id="btn-filter-reset" class="btn btn-secondary">Reset all</button>
+        <button id="btn-filter-apply" class="btn btn-primary">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="popup.js" type="module"></script>
+</body>
+
+</html>

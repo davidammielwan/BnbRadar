@@ -1,0 +1,224 @@
+/* ─── BnbRadar – Content Script Styles ─────────────────── */
+
+/* ─── "Track this listing" floating button ────────────────── */
+#bnbradar-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #FF385C 0%, #E61E4D 50%, #D70466 100%);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 56, 92, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: -0.2px;
+}
+
+#bnbradar-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 28px rgba(255, 56, 92, 0.45), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+#bnbradar-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+#bnbradar-btn.bnbradar-btn--active {
+    background: linear-gradient(135deg, #00A699, #008F84);
+    box-shadow: 0 4px 20px rgba(0, 166, 153, 0.3), 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Tooltip ─────────────────────────────────────────────── */
+#bnbradar-tooltip {
+    position: absolute;
+    z-index: 999999;
+    max-width: 280px;
+    padding: 12px 16px;
+    background: #1A1A1A;
+    color: white;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: opacity 300ms ease;
+}
+
+/* ─── Wishlist Import Bar ─────────────────────────────────── */
+#bnbradar-wishlist-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999999;
+    background: linear-gradient(135deg, #FF385C 0%, #E61E4D 50%, #D70466 100%);
+    color: white;
+    padding: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    animation: abtSlideDown 0.3s ease;
+}
+
+.abt-wishlist-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+}
+
+.abt-wishlist-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.abt-wishlist-text strong {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.abt-wishlist-text span {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.abt-wishlist-import-btn {
+    padding: 8px 20px;
+    background: white;
+    color: #FF385C;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 200ms ease;
+    white-space: nowrap;
+}
+
+.abt-wishlist-import-btn:hover {
+    background: #FFF0F3;
+    transform: scale(1.03);
+}
+
+.abt-wishlist-import-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+@keyframes abtSlideDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ─── Full-page loading overlay ───────────────────────────── */
+#bnbradar-page-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999999;
+    background: rgba(250, 247, 245, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bnbradar-overlay-in 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bnbradar-overlay-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.bnbradar-overlay-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    padding: 40px 32px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.06);
+    min-width: 260px;
+    animation: bnbradar-card-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bnbradar-card-in {
+    from { opacity: 0; transform: scale(0.88) translateY(12px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bnbradar-overlay-spinner {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 4px;
+}
+
+.bnbradar-overlay-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 56, 92, 0.12);
+    border-top-color: #FF385C;
+    animation: bnbradar-spin 0.85s linear infinite;
+}
+
+@keyframes bnbradar-spin {
+    to { transform: rotate(360deg); }
+}
+
+.bnbradar-overlay-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bnbradar-overlay-brand {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1A1A1A;
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+
+.bnbradar-overlay-title {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin: 0;
+}
+
+.bnbradar-overlay-sub {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8A8A8A;
+    margin: 0;
+}

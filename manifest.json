@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "BnbRadar",
+  "version": "1.1.0",
+  "description": "Track Airbnb listings for price drops and availability. Get instant browser and email alerts — all data stays on your device.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "identity",
+    "sidePanel"
+  ],
+  "oauth2": {
+    "client_id": "973482310224-3783271egspfe9hmc9dclnkvs9djd56d.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.send"
+    ]
+  },
+  "host_permissions": [
+    "https://www.airbnb.com/*",
+    "https://www.airbnb.co.uk/*",
+    "https://www.airbnb.ca/*",
+    "https://www.airbnb.com.au/*",
+    "https://www.airbnb.co.kr/*",
+    "https://www.airbnb.co.in/*",
+    "https://www.airbnb.com.sg/*",
+    "https://www.googleapis.com/*",
+    "https://open.er-api.com/*"
+  ],
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.airbnb.com/rooms/*",
+        "https://www.airbnb.co.uk/rooms/*",
+        "https://www.airbnb.ca/rooms/*",
+        "https://www.airbnb.com.au/rooms/*",
+        "https://www.airbnb.com.sg/rooms/*",
+        "https://www.airbnb.co.kr/rooms/*",
+        "https://www.airbnb.co.in/rooms/*",
+        "https://www.airbnb.com/wishlists/*",
+        "https://www.airbnb.co.uk/wishlists/*",
+        "https://www.airbnb.ca/wishlists/*",
+        "https://www.airbnb.com.au/wishlists/*",
+        "https://www.airbnb.com.sg/wishlists/*",
+        "https://www.airbnb.co.kr/wishlists/*",
+        "https://www.airbnb.co.in/wishlists/*"
+      ],
+      "js": [
+        "content/content-script.js"
+      ],
+      "css": [
+        "content/content-style.css"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon16.png", "icons/icon48.png", "icons/icon128.png"],
+      "matches": [
+        "https://www.airbnb.com/*",
+        "https://www.airbnb.co.uk/*",
+        "https://www.airbnb.ca/*",
+        "https://www.airbnb.com.au/*",
+        "https://www.airbnb.co.kr/*",
+        "https://www.airbnb.co.in/*",
+        "https://www.airbnb.com.sg/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; font-src https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;"
+  }
+}
