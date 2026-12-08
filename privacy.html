@@ -10,30 +10,38 @@
   </style>
 </head>
 <body>
+  <p><a href="./">← BnbRadar home</a></p>
   <h1>BnbRadar Privacy Policy</h1>
-  <p><em>Last updated: May 2026</em></p>
+  <p><em>Last updated: December 2026</em></p>
 
   <h2>What data BnbRadar collects</h2>
   <ul>
     <li>Airbnb listing URLs and check-in/check-out dates you choose to track</li>
     <li>Your email address — only if you enable email notifications in Settings</li>
+    <li>Your Telegram chat ID — only if you connect Telegram alerts</li>
   </ul>
 
   <h2>Where your data is stored</h2>
-  <p>All data is stored entirely on your own device using Chrome's built-in local storage (<code>chrome.storage.local</code>). No data is sent to any external server owned or operated by BnbRadar.</p>
+  <p>Your tracked listings, price history, settings and email address are stored on your own device using Chrome's built-in local storage (<code>chrome.storage.local</code>). Unless you connect Telegram, no data is sent to any server operated by BnbRadar.</p>
+
+  <h2>Telegram alerts (optional)</h2>
+  <p>If you connect Telegram, BnbRadar's server (hosted on Vercel, with a Redis database) stores your Telegram chat ID, a random code that links it to your extension, and a short-lived count of alerts sent, to prevent abuse. For each alert, your extension sends the server the listing title, link, dates and price. The server passes these to Telegram and does not save them in its database. The hosting provider may keep standard request logs.</p>
 
   <h2>Gmail access</h2>
   <p>BnbRadar requests permission to send emails via Gmail solely to deliver price drop and availability alerts <strong>to your own email address</strong>. BnbRadar cannot read, modify, search, or delete any of your emails.</p>
+  <p>BnbRadar's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is not sold, used for advertising, or shared with others.</p>
 
   <h2>Third-party services</h2>
   <ul>
     <li><strong>Airbnb</strong> — listing data is fetched from publicly accessible Airbnb pages</li>
     <li><strong>open.er-api.com</strong> — used to fetch live currency exchange rates for price display</li>
     <li><strong>Google Gmail API</strong> — used only to send alert emails on your behalf</li>
+    <li><strong>Google Fonts</strong> — loads the font used in the extension</li>
+    <li><strong>Telegram, Vercel and Redis</strong> — used only for optional Telegram alerts</li>
   </ul>
 
   <h2>Deleting your data</h2>
-  <p>Uninstalling BnbRadar from Chrome removes all locally stored data. You can also clear data manually via <em>chrome://extensions → BnbRadar → Extension options</em>.</p>
+  <p>Uninstalling BnbRadar from Chrome removes all locally stored data. You can remove BnbRadar's Gmail permission at any time in your <a href="https://myaccount.google.com/permissions">Google Account</a>. To stop Telegram alerts, turn them off in Settings. To have your Telegram chat ID deleted from our server, email us.</p>
 
   <h2>Contact</h2>
   <p>Questions? Email: airbnbtrackerofficial@gmail.com</p>
