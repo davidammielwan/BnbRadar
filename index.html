@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BnbRadar – Airbnb price and availability alerts</title>
-  <meta name="description" content="A Chrome extension that watches Airbnb listings for your dates and alerts you when availability or price changes.">
+  <meta name="description" content="BnbRadar is a free Chrome extension that watches Airbnb listings for your dates and alerts you when availability or price changes.">
   <style>
-    body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 60px auto; padding: 0 20px; color: #333; line-height: 1.7; }
-    h1 { color: #FF385C; margin-bottom: 0; } h2 { margin-top: 2em; } a { color: #d70f4a; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 720px; margin: 60px auto; padding: 0 20px; color: #333; line-height: 1.7; }
+    h1 { color: #d70f4a; margin-bottom: 0; } h2 { margin-top: 2em; } a { color: #d70f4a; }
+    table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
     .button { display: inline-block; background: #d70f4a; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; }
     footer { margin-top: 3em; border-top: 1px solid #eee; padding-top: 1em; font-size: 14px; }
   </style>
@@ -15,22 +16,41 @@
 <body>
   <img src="icons/icon128.png" alt="BnbRadar logo" width="96" height="96">
   <h1>BnbRadar</h1>
-  <p>A Chrome extension that watches the Airbnb listings you choose, for your exact dates, and alerts you when availability or price changes.</p>
+  <p><strong>A free Chrome extension that watches the Airbnb listings you choose, for your exact dates, and alerts you when they become available or drop in price.</strong></p>
+  <p>This page is public. You do not need an account to read it or to use BnbRadar.</p>
   <p><a class="button" href="https://chromewebstore.google.com/detail/fijhlfodcikcikojakedooinpikcbnhi">Add to Chrome</a></p>
 
-  <h2>What it does</h2>
+  <h2>What BnbRadar is for</h2>
+  <p>Popular Airbnb listings often book up, or change price, between the times you check them. BnbRadar checks the listings you save for you, at an interval you pick, and tells you when something changes, so you don't have to keep refreshing the page.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Install the extension and open an Airbnb listing with your dates set.</li>
+    <li>Click <em>Track this listing</em>.</li>
+    <li>BnbRadar checks the listing in the background while Chrome is open.</li>
+    <li>When the listing becomes available, becomes unavailable, or drops in price, you get an alert.</li>
+  </ol>
+
+  <h2>Features</h2>
   <ul>
-    <li>Tracks availability and nightly price for your check-in and check-out dates</li>
-    <li>Sends browser alerts, and optional email or Telegram alerts</li>
-    <li>Organises listings into folders and keeps price history</li>
+    <li>Availability and nightly price tracking for your exact check-in and check-out dates</li>
+    <li>Alerts in Chrome, and optional alerts by email or Telegram</li>
+    <li>Price history, folders, and bulk management of tracked listings</li>
+    <li>Listings, settings and history are stored on your own device</li>
   </ul>
 
-  <h2>Why BnbRadar asks for Gmail permission</h2>
-  <p>Email alerts are optional. If you turn them on, BnbRadar uses the <em>send email</em> permission to send alerts from your own Gmail account to the address you enter. It cannot read, change or delete your emails.</p>
-
+  <h2>How BnbRadar uses Google data</h2>
+  <p>Email alerts are optional and off by default. If you turn them on, BnbRadar asks to sign in with Google and requests one permission: <strong>send email on your behalf</strong> (<code>gmail.send</code>).</p>
+  <ul>
+    <li>It is used <strong>only</strong> to send BnbRadar alerts from your Gmail account to the email address you enter in Settings.</li>
+    <li>BnbRadar <strong>cannot read, search, change or delete</strong> any of your emails, and it does not access your contacts.</li>
+    <li>Emails are sent directly from your browser to Google. BnbRadar's own server never receives your Google data or sign-in.</li>
+    <li>You can remove access at any time in your <a href="https://myaccount.google.com/permissions">Google Account</a>.</li>
+  </ul>
+  <p>Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
   <footer>
-    <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:airbnbtrackerofficial@gmail.com">Contact</a>
-    <p>BnbRadar is an independent project and is not affiliated with or endorsed by Airbnb.</p>
+    <a href="./">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="mailto:airbnbtrackerofficial@gmail.com">airbnbtrackerofficial@gmail.com</a>
+    <p>BnbRadar is an independent project by David Wan. It is not affiliated with or endorsed by Airbnb.</p>
   </footer>
 </body>
 </html>
